@@ -23,6 +23,7 @@ debugpy==1.8.21
 defusedxml==0.7.1
 dill==0.4.1
 executing==2.2.1
+faiss-cpu==1.16.1
 fastjsonschema==2.22.1
 filelock==3.32.2
 fqdn==1.5.1

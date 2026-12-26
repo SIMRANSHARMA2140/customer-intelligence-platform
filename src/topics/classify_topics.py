@@ -4,11 +4,11 @@ import pandas as pd
 from sentence_transformers import SentenceTransformer
 
 
-EMBEDDINGS_PATH = "data/processed/review_embeddings.npy"
+EMBEDDINGS_PATH = "data/processed/review_embeddings_1m.npy"
 
-METADATA_PATH = "data/processed/review_metadata.parquet"
+METADATA_PATH = "data/processed/review_metadata_1m.parquet"
 
-OUTPUT_PATH = "data/processed/reviews_with_topics.parquet"
+OUTPUT_PATH = "data/processed/reviews_with_topics_1m.parquet"
 
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 
@@ -151,70 +151,26 @@ def add_topics(
 
     df["topic"] = predicted_topics
 
-    df["topic_confidence"] = scores
+    df["topic_score"] = scores
 
     return df
 
 def inspect_topics(df):
-
     print("\nTopic Distribution")
     print("=" * 60)
 
-    counts = (
-        df["topic"]
-        .value_counts()
-    )
+    counts = df["topic"].value_counts()
 
     for topic, count in counts.items():
-
         percentage = (
             count / len(df)
         ) * 100
 
         print(
             f"{topic:<30} "
-            f"{count:>5} "
+            f"{count:>7} "
             f"({percentage:>5.1f}%)"
         )
-
-def show_examples(
-    df,
-    examples_per_topic=3,
-):
-
-    for topic in TOPICS:
-
-        topic_df = df[
-            df["topic"] == topic
-        ]
-
-        if len(topic_df) == 0:
-            continue
-
-        print("\n" + "=" * 80)
-        print(topic)
-        print("=" * 80)
-
-        sample = (
-            topic_df
-            .sort_values(
-                "topic_confidence",
-                ascending=False,
-            )
-            .head(examples_per_topic)
-        )
-
-        for _, row in sample.iterrows():
-
-            print(
-                f"\nScore: "
-                f"{row['topic_confidence']:.3f}"
-            )
-
-            print(
-                f"Review: "
-                f"{row['text'][:300]}"
-            )
 
 def save_results(df):
 
@@ -228,7 +184,6 @@ def save_results(df):
         f"\n{OUTPUT_PATH}"
     )
 def main():
-
     review_embeddings, metadata = load_data()
 
     model = load_model()
@@ -253,14 +208,8 @@ def main():
 
     inspect_topics(df)
 
-    show_examples(
-        df,
-        examples_per_topic=3,
-    )
-
     save_results(df)
 
 
 if __name__ == "__main__":
     main()
-    
