@@ -26,3 +26,6 @@ data/development_5k/
 
 # Model/cache files
 *.safetensors
+
+# Generated evaluation results
+evaluation/retrieval_results.csv

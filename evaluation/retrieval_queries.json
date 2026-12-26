@@ -1,0 +1,22 @@
+[
+  {"query_id": "Q01", "query": "battery drains very quickly"},
+  {"query_id": "Q02", "query": "battery will not charge"},
+  {"query_id": "Q03", "query": "device gets dangerously hot while charging"},
+  {"query_id": "Q04", "query": "bluetooth keeps disconnecting"},
+  {"query_id": "Q05", "query": "wifi connection is unreliable"},
+  {"query_id": "Q06", "query": "poor sound quality"},
+  {"query_id": "Q07", "query": "audio has static and distortion"},
+  {"query_id": "Q08", "query": "screen has dead pixels"},
+  {"query_id": "Q09", "query": "display is too dim"},
+  {"query_id": "Q10", "query": "computer is slow and keeps freezing"},
+  {"query_id": "Q11", "query": "product does not work with iPhone"},
+  {"query_id": "Q12", "query": "device is incompatible with my laptop"},
+  {"query_id": "Q13", "query": "installation instructions are confusing"},
+  {"query_id": "Q14", "query": "difficult to set up"},
+  {"query_id": "Q15", "query": "product broke after a few months"},
+  {"query_id": "Q16", "query": "cheap materials and poor build quality"},
+  {"query_id": "Q17", "query": "package arrived damaged"},
+  {"query_id": "Q18", "query": "product is overpriced and not worth the money"},
+  {"query_id": "Q19", "query": "customer support does not respond"},
+  {"query_id": "Q20", "query": "unable to get a refund or replacement"}
+]

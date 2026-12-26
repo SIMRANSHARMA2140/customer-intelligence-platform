@@ -20,3 +20,22 @@
 - 12-category customer issue classification
 - Monthly customer issue trend detection
 - FAISS vector indexing
+
+## Retrieval Evaluation
+
+Semantic retrieval was evaluated against a manually labeled benchmark
+of 10 queries and 100 query-document relevance judgments.
+
+- Corpus size: 885,236 reviews
+- Embedding model: `all-MiniLM-L6-v2`
+- Embedding dimensions: 384
+- Vector index: FAISS `IndexFlatIP`
+- Precision@5: 0.980
+- Precision@10: 0.920
+- MRR: 1.000
+- Mean search latency: 14.76 ms
+- P50 search latency: 13.77 ms
+- P95 search latency: 17.10 ms
+
+Recall@K was not reported because exhaustive corpus-level relevance
+judgments were not available.
