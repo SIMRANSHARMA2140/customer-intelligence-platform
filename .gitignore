@@ -1,0 +1,28 @@
+# Virtual environment
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+
+# macOS
+.DS_Store
+
+# VS Code
+.vscode/
+
+# Data
+data/raw/
+data/processed/
+data/development_5k/
+
+# Embeddings / vector indexes
+*.npy
+*.faiss
+*.index
+
+# Model/cache files
+*.safetensors
