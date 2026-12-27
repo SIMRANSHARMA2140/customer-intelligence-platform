@@ -29,3 +29,5 @@ data/development_5k/
 
 # Generated evaluation results
 evaluation/retrieval_results.csv
+
+evaluation/rag_evaluation_results.csv

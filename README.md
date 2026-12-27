@@ -20,6 +20,10 @@
 - 12-category customer issue classification
 - Monthly customer issue trend detection
 - FAISS vector indexing
+- FAISS-backed retrieval-augmented generation (RAG)
+- Evidence-grounded customer intelligence Q&A
+- Review-level evidence citations
+- RAG quality evaluation
 
 ## Retrieval Evaluation
 
@@ -39,3 +43,29 @@ of 20 queries and 200 query-document relevance judgments.
 
 Recall@K is not reported because exhaustive corpus-level relevance
 judgments are not available.
+
+
+## RAG Pipeline
+
+The platform uses retrieval-augmented generation to answer customer
+intelligence questions using evidence retrieved from the review corpus.
+
+Pipeline:
+
+`Question → MiniLM → FAISS → Top-K Reviews → Context → GPT-5.4-mini → Grounded Answer`
+
+Generated answers cite supporting review IDs and are instructed to avoid
+unsupported claims and distinguish recurring patterns from isolated reports.
+
+### RAG Evaluation
+
+RAG quality was evaluated across 10 customer-intelligence questions using
+retrieved customer evidence and LLM-assisted judging.
+
+- Average faithfulness: 0.927
+- Average answer relevance: 0.918
+- Average citation correctness: 0.950
+- Average generation latency: 1.52 seconds
+
+Known limitations include occasional overgeneralization from isolated reviews
+and reduced answer relevance for some broad price/value queries.

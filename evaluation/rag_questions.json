@@ -1,0 +1,42 @@
+[
+  {
+    "question_id": "R01",
+    "question": "What problems are customers experiencing with devices overheating while charging?"
+  },
+  {
+    "question_id": "R02",
+    "question": "What battery life problems are customers reporting?"
+  },
+  {
+    "question_id": "R03",
+    "question": "What Bluetooth connectivity problems are customers experiencing?"
+  },
+  {
+    "question_id": "R04",
+    "question": "What complaints do customers have about sound quality?"
+  },
+  {
+    "question_id": "R05",
+    "question": "What display or screen quality problems are customers reporting?"
+  },
+  {
+    "question_id": "R06",
+    "question": "What performance problems such as slowness or freezing are customers experiencing?"
+  },
+  {
+    "question_id": "R07",
+    "question": "What compatibility problems are customers reporting with phones or computers?"
+  },
+  {
+    "question_id": "R08",
+    "question": "What problems are customers having with product setup or installation?"
+  },
+  {
+    "question_id": "R09",
+    "question": "What durability or build-quality problems are customers reporting?"
+  },
+  {
+    "question_id": "R10",
+    "question": "What complaints are customers making about price and value?"
+  }
+]
