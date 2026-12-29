@@ -12,18 +12,10 @@
 
 ## Current Capabilities
 
-- Large-scale review ingestion and preprocessing
-- RoBERTa sentiment classification and evaluation
-- MiniLM semantic embeddings
-- Semantic search
-- UMAP + HDBSCAN unsupervised topic discovery
-- 12-category customer issue classification
-- Monthly customer issue trend detection
-- FAISS vector indexing
-- FAISS-backed retrieval-augmented generation (RAG)
-- Evidence-grounded customer intelligence Q&A
-- Review-level evidence citations
-- RAG quality evaluation
+- Browser-based AI Customer Intelligence chatbot
+- FastAPI-backed RAG question answering
+- Evidence-grounded answers across 885K+ customer reviews
+- Review-level source citations
 
 ## Retrieval Evaluation
 

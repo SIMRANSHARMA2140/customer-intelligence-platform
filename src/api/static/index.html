@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        AI Customer Intelligence Assistant
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="/static/styles.css"
+    >
+</head>
+
+<body>
+
+<div class="app">
+
+    <header>
+        <div>
+            <h1>
+                AI Customer Intelligence
+            </h1>
+
+            <p>
+                Ask questions across 885K+
+                customer reviews
+            </p>
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            RAG Online
+        </div>
+    </header>
+
+
+    <main id="chat">
+
+        <div class="message assistant">
+
+            <div class="bubble">
+
+                <strong>
+                    Customer Intelligence Assistant
+                </strong>
+
+                <p>
+                    Ask me about customer complaints,
+                    product issues, feedback patterns,
+                    or customer experiences.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="suggestions">
+
+            <button
+                onclick="useSuggestion(this)"
+            >
+                What battery problems are
+                customers reporting?
+            </button>
+
+            <button
+                onclick="useSuggestion(this)"
+            >
+                What Bluetooth connectivity
+                problems are customers experiencing?
+            </button>
+
+            <button
+                onclick="useSuggestion(this)"
+            >
+                What complaints do customers
+                have about sound quality?
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <footer>
+
+        <form id="chat-form">
+
+            <textarea
+                id="message-input"
+                placeholder="Ask about customer feedback..."
+                rows="1"
+            ></textarea>
+
+            <button
+                id="send-button"
+                type="submit"
+            >
+                Send
+            </button>
+
+        </form>
+
+        <p class="disclaimer">
+            Answers are generated from retrieved
+            customer-review evidence.
+        </p>
+
+    </footer>
+
+</div>
+
+
+<script src="/static/app.js"></script>
+
+</body>
+
+</html>
