@@ -120,3 +120,22 @@ The same FAISS index, review metadata, and MiniLM model are loaded once at appli
 - Product-level aggregation and ranking are not yet implemented.
 - FAISS currently uses exact `IndexFlatIP` search; approximate nearest-neighbor indexing may become useful at substantially larger corpus sizes.
 - The application currently runs locally and has not yet been deployed publicly.
+
+## Model Context Protocol (MCP)
+
+The platform exposes core customer-intelligence capabilities through an MCP
+server, allowing compatible AI clients to discover and invoke the system
+through standardized tools.
+
+Available MCP tools:
+
+- `search_customer_feedback` — semantic customer-review search using MiniLM and FAISS
+- `analyze_customer_trends` — complaint trend analysis by customer issue
+- `generate_product_recommendation` — evidence-backed recommended actions using trend data, retrieved reviews, and LLM reasoning
+
+All three tools were validated through an MCP client with end-to-end tool
+discovery and execution.
+
+MCP serves as the platform's external interoperability layer, while LangGraph
+orchestrates workflows internally within the browser-based Customer
+Intelligence Assistant.
