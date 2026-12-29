@@ -1,41 +1,121 @@
+// --------------------------------------------------
+// Browser session
+// --------------------------------------------------
+
+let sessionId =
+    localStorage.getItem(
+        "customer_intelligence_session"
+    );
+
+
+if (!sessionId) {
+
+    sessionId =
+        crypto.randomUUID();
+
+    localStorage.setItem(
+        "customer_intelligence_session",
+        sessionId
+    );
+}
+
+
+// --------------------------------------------------
+// DOM elements
+// --------------------------------------------------
+
 const form =
-    document.getElementById("chat-form");
+    document.getElementById(
+        "chat-form"
+    );
 
 const input =
-    document.getElementById("message-input");
+    document.getElementById(
+        "message-input"
+    );
 
 const chat =
-    document.getElementById("chat");
+    document.getElementById(
+        "chat-view"
+    );
 
 const sendButton =
-    document.getElementById("send-button");
+    document.getElementById(
+        "send-button"
+    );
 
 
-function addMessage(role, text) {
+// --------------------------------------------------
+// Add message
+// --------------------------------------------------
+
+function addMessage(
+    role,
+    text
+) {
 
     const message =
-        document.createElement("div");
+        document.createElement(
+            "div"
+        );
 
     message.className =
         `message ${role}`;
 
+
+    if (
+        role === "assistant"
+    ) {
+
+        const avatar =
+            document.createElement(
+                "div"
+            );
+
+        avatar.className =
+            "assistant-avatar";
+
+        avatar.textContent =
+            "AI";
+
+        message.appendChild(
+            avatar
+        );
+    }
+
+
     const bubble =
-        document.createElement("div");
+        document.createElement(
+            "div"
+        );
 
-    bubble.className = "bubble";
+    bubble.className =
+        "bubble";
 
-    bubble.textContent = text;
+    bubble.textContent =
+        text;
 
-    message.appendChild(bubble);
 
-    chat.appendChild(message);
+    message.appendChild(
+        bubble
+    );
+
+    chat.appendChild(
+        message
+    );
+
 
     chat.scrollTop =
         chat.scrollHeight;
 
+
     return bubble;
 }
 
+
+// --------------------------------------------------
+// Assistant answer + sources
+// --------------------------------------------------
 
 function addAssistantMessage(
     text,
@@ -43,35 +123,67 @@ function addAssistantMessage(
 ) {
 
     const message =
-        document.createElement("div");
+        document.createElement(
+            "div"
+        );
 
     message.className =
         "message assistant";
 
-    const bubble =
-        document.createElement("div");
 
-    bubble.className = "bubble";
+    const avatar =
+        document.createElement(
+            "div"
+        );
+
+    avatar.className =
+        "assistant-avatar";
+
+    avatar.textContent =
+        "AI";
+
+
+    const bubble =
+        document.createElement(
+            "div"
+        );
+
+    bubble.className =
+        "bubble";
+
 
     const answer =
-        document.createElement("div");
+        document.createElement(
+            "div"
+        );
 
-    answer.textContent = text;
+    answer.textContent =
+        text;
 
-    bubble.appendChild(answer);
+
+    bubble.appendChild(
+        answer
+    );
 
 
-    if (sources && sources.length > 0) {
+    if (
+        sources
+        && sources.length > 0
+    ) {
 
         const sourceContainer =
-            document.createElement("div");
+            document.createElement(
+                "div"
+            );
 
         sourceContainer.className =
             "sources";
 
 
         const title =
-            document.createElement("div");
+            document.createElement(
+                "div"
+            );
 
         title.className =
             "sources-title";
@@ -79,28 +191,34 @@ function addAssistantMessage(
         title.textContent =
             "Supporting reviews";
 
+
         sourceContainer.appendChild(
             title
         );
 
 
-        sources.forEach(source => {
+        sources.forEach(
+            source => {
 
-            const item =
-                document.createElement("span");
+                const item =
+                    document.createElement(
+                        "span"
+                    );
 
-            item.className =
-                "source";
+                item.className =
+                    "source";
 
-            item.textContent =
-                `${source.review_id} · `
-                + `${source.similarity_score.toFixed(3)}`;
 
-            sourceContainer.appendChild(
-                item
-            );
+                item.textContent =
+                    `${source.review_id} · `
+                    + `${source.similarity_score.toFixed(3)}`;
 
-        });
+
+                sourceContainer.appendChild(
+                    item
+                );
+            }
+        );
 
 
         bubble.appendChild(
@@ -109,16 +227,32 @@ function addAssistantMessage(
     }
 
 
-    message.appendChild(bubble);
+    message.appendChild(
+        avatar
+    );
 
-    chat.appendChild(message);
+    message.appendChild(
+        bubble
+    );
+
+
+    chat.appendChild(
+        message
+    );
+
 
     chat.scrollTop =
         chat.scrollHeight;
 }
 
 
-async function sendMessage(message) {
+// --------------------------------------------------
+// Send message
+// --------------------------------------------------
+
+async function sendMessage(
+    message
+) {
 
     addMessage(
         "user",
@@ -129,15 +263,17 @@ async function sendMessage(message) {
     const loadingBubble =
         addMessage(
             "assistant",
-            "Analyzing customer feedback..."
+            "Analyzing customer intelligence..."
         );
+
 
     loadingBubble.classList.add(
         "loading"
     );
 
 
-    sendButton.disabled = true;
+    sendButton.disabled =
+        true;
 
 
     try {
@@ -146,21 +282,30 @@ async function sendMessage(message) {
             await fetch(
                 "/chat",
                 {
-                    method: "POST",
+                    method:
+                        "POST",
 
                     headers: {
                         "Content-Type":
                             "application/json"
                     },
 
-                    body: JSON.stringify({
-                        message: message
-                    })
+                    body:
+                        JSON.stringify(
+                            {
+                                message:
+                                    message,
+
+                                session_id:
+                                    sessionId
+                            }
+                        )
                 }
             );
 
 
         if (!response.ok) {
+
             throw new Error(
                 "Request failed"
             );
@@ -171,7 +316,9 @@ async function sendMessage(message) {
             await response.json();
 
 
-        loadingBubble.parentElement.remove();
+        loadingBubble
+            .parentElement
+            .remove();
 
 
         addAssistantMessage(
@@ -182,34 +329,48 @@ async function sendMessage(message) {
 
     } catch (error) {
 
+        console.error(
+            error
+        );
+
+
         loadingBubble.textContent =
             "Something went wrong. "
             + "Please try again.";
 
     } finally {
 
-        sendButton.disabled = false;
+        sendButton.disabled =
+            false;
 
         input.focus();
-
     }
 }
 
 
+// --------------------------------------------------
+// Form submit
+// --------------------------------------------------
+
 form.addEventListener(
     "submit",
+
     async event => {
 
         event.preventDefault();
 
+
         const message =
             input.value.trim();
+
 
         if (!message) {
             return;
         }
 
+
         input.value = "";
+
 
         await sendMessage(
             message
@@ -218,12 +379,47 @@ form.addEventListener(
 );
 
 
-function useSuggestion(button) {
+// --------------------------------------------------
+// Enter sends message
+// Shift + Enter adds new line
+// --------------------------------------------------
+
+input.addEventListener(
+    "keydown",
+
+    event => {
+
+        if (
+            event.key === "Enter"
+            && !event.shiftKey
+        ) {
+
+            event.preventDefault();
+
+            form.requestSubmit();
+        }
+    }
+);
+
+
+// --------------------------------------------------
+// Suggested questions
+// --------------------------------------------------
+
+function useSuggestion(
+    button
+) {
 
     const message =
         button.textContent
-            .replace(/\s+/g, " ")
+            .replace(
+                /\s+/g,
+                " "
+            )
             .trim();
 
-    sendMessage(message);
+
+    sendMessage(
+        message
+    );
 }

@@ -19,32 +19,53 @@
     >
 </head>
 
+
 <body>
 
 <div class="app">
 
     <header>
-        <div>
-            <h1>
-                AI Customer Intelligence
-            </h1>
 
-            <p>
-                Ask questions across 885K+
-                customer reviews
-            </p>
+        <div class="brand">
+
+            <div class="logo">
+                AI
+            </div>
+
+            <div>
+
+                <h1>
+                    Customer Intelligence Assistant
+                </h1>
+
+                <p>
+                    AI-powered insights across
+                    885K+ customer reviews
+                </p>
+
+            </div>
+
         </div>
+
 
         <div class="status">
+
             <span class="status-dot"></span>
-            RAG Online
+
+            AI Online
+
         </div>
+
     </header>
 
 
-    <main id="chat">
+    <main id="chat-view">
 
         <div class="message assistant">
+
+            <div class="assistant-avatar">
+                AI
+            </div>
 
             <div class="bubble">
 
@@ -53,9 +74,9 @@
                 </strong>
 
                 <p>
-                    Ask me about customer complaints,
-                    product issues, feedback patterns,
-                    or customer experiences.
+                    Ask me about customer feedback,
+                    emerging issues, trends, or what
+                    the product team should prioritize.
                 </p>
 
             </div>
@@ -63,28 +84,48 @@
         </div>
 
 
-        <div class="suggestions">
+        <div class="suggestion-section">
 
-            <button
-                onclick="useSuggestion(this)"
-            >
-                What battery problems are
-                customers reporting?
-            </button>
+            <p class="suggestion-label">
+                Try asking
+            </p>
 
-            <button
-                onclick="useSuggestion(this)"
-            >
-                What Bluetooth connectivity
-                problems are customers experiencing?
-            </button>
 
-            <button
-                onclick="useSuggestion(this)"
-            >
-                What complaints do customers
-                have about sound quality?
-            </button>
+            <div class="suggestions">
+
+                <button
+                    onclick="useSuggestion(this)"
+                >
+                    What battery problems are
+                    customers reporting?
+                </button>
+
+
+                <button
+                    onclick="useSuggestion(this)"
+                >
+                    What customer issues are
+                    getting worse?
+                </button>
+
+
+                <button
+                    onclick="useSuggestion(this)"
+                >
+                    What should the product
+                    team prioritize?
+                </button>
+
+
+                <button
+                    onclick="useSuggestion(this)"
+                >
+                    What performance problems
+                    are customers reporting and
+                    what should we do about them?
+                </button>
+
+            </div>
 
         </div>
 
@@ -97,9 +138,10 @@
 
             <textarea
                 id="message-input"
-                placeholder="Ask about customer feedback..."
+                placeholder="Ask about customer feedback, trends, or recommendations..."
                 rows="1"
             ></textarea>
+
 
             <button
                 id="send-button"
@@ -110,9 +152,10 @@
 
         </form>
 
+
         <p class="disclaimer">
-            Answers are generated from retrieved
-            customer-review evidence.
+            Answers are generated from customer-review
+            evidence and trend analytics.
         </p>
 
     </footer>

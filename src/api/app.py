@@ -8,126 +8,406 @@ from pydantic import BaseModel
 
 from src.rag.rag_pipeline import (
     load_retrieval_system,
-    ask,
+)
+
+from src.recommendations.generator import (
+    get_priority_issues,
+    retrieve_complaint_evidence,
+    generate_recommendation,
+)
+
+from src.orchestration.chat_graph import (
+    RETRIEVAL_SYSTEM,
+    SESSION_MEMORY,
+    build_chat_graph,
 )
 
 
-BASE_DIR = Path(__file__).resolve().parent
+# --------------------------------------------------
+# Paths
+# --------------------------------------------------
 
-STATIC_DIR = BASE_DIR / "static"
+BASE_DIR = (
+    Path(__file__)
+    .resolve()
+    .parent
+)
 
+STATIC_DIR = (
+    BASE_DIR
+    / "static"
+)
+
+
+# --------------------------------------------------
+# Shared retrieval system
+# --------------------------------------------------
 
 retrieval_system = {}
 
+chat_graph = (
+    build_chat_graph()
+)
+
+
+# --------------------------------------------------
+# Application startup / shutdown
+# --------------------------------------------------
 
 @asynccontextmanager
-async def lifespan(app: FastAPI):
+async def lifespan(
+    app: FastAPI,
+):
 
     print(
         "Loading Customer Intelligence system..."
     )
 
-    index, metadata, embedding_model = (
-        load_retrieval_system()
+
+    (
+        index,
+        metadata,
+        embedding_model,
+    ) = load_retrieval_system()
+
+
+    # FastAPI endpoints
+    retrieval_system[
+        "index"
+    ] = index
+
+    retrieval_system[
+        "metadata"
+    ] = metadata
+
+    retrieval_system[
+        "embedding_model"
+    ] = embedding_model
+
+
+    # LangGraph nodes use the exact
+    # same loaded objects.
+    RETRIEVAL_SYSTEM[
+        "index"
+    ] = index
+
+    RETRIEVAL_SYSTEM[
+        "metadata"
+    ] = metadata
+
+    RETRIEVAL_SYSTEM[
+        "embedding_model"
+    ] = embedding_model
+
+
+    print(
+        "Customer Intelligence system ready."
     )
 
-    retrieval_system["index"] = index
-    retrieval_system["metadata"] = metadata
-    retrieval_system["embedding_model"] = (
-        embedding_model
-    )
-
-    print("Customer Intelligence system ready.")
 
     yield
 
+
     retrieval_system.clear()
 
+    RETRIEVAL_SYSTEM.clear()
+
+    SESSION_MEMORY.clear()
+
+
+# --------------------------------------------------
+# FastAPI application
+# --------------------------------------------------
 
 app = FastAPI(
-    title="AI Customer Intelligence Platform",
+    title=(
+        "AI Customer Intelligence Platform"
+    ),
+
     version="1.0.0",
+
     lifespan=lifespan,
 )
 
 
 app.mount(
     "/static",
-    StaticFiles(directory=STATIC_DIR),
+
+    StaticFiles(
+        directory=STATIC_DIR
+    ),
+
     name="static",
 )
 
 
-class ChatRequest(BaseModel):
+# --------------------------------------------------
+# API models
+# --------------------------------------------------
+
+class ChatRequest(
+    BaseModel
+):
     message: str
+    session_id: str
 
 
-class Source(BaseModel):
+class Source(
+    BaseModel
+):
     review_id: str
     similarity_score: float
     rating: float
 
 
-class ChatResponse(BaseModel):
+class ChatResponse(
+    BaseModel
+):
     answer: str
     sources: list[Source]
 
 
-@app.get("/health")
+class RecommendationResponse(
+    BaseModel
+):
+    topic: str
+    trend: str
+    complaint_count: int
+    complaint_rate: float
+    growth_rate: float
+    rate_change: float
+    recommendation: str
+    evidence_ids: list[str]
+
+
+# --------------------------------------------------
+# Health
+# --------------------------------------------------
+
+@app.get(
+    "/health"
+)
 def health():
 
     return {
-        "status": "healthy",
+        "status":
+            "healthy",
+
         "reviews_indexed":
             retrieval_system[
                 "index"
             ].ntotal,
+
+        "orchestration":
+            "LangGraph",
+
+        "active_sessions":
+            len(
+                SESSION_MEMORY
+            ),
     }
 
+
+# --------------------------------------------------
+# LangGraph chatbot
+# --------------------------------------------------
 
 @app.post(
     "/chat",
     response_model=ChatResponse,
 )
-def chat(request: ChatRequest):
+def chat(
+    request: ChatRequest,
+):
 
-    answer, evidence = ask(
-        request.message,
-        retrieval_system["index"],
-        retrieval_system["metadata"],
-        retrieval_system[
-            "embedding_model"
-        ],
-        top_k=5,
+    result = (
+        chat_graph.invoke(
+            {
+                "user_query":
+                    request.message,
+
+                "session_id":
+                    request.session_id,
+            }
+        )
     )
+
 
     sources = []
 
-    for _, row in evidence.iterrows():
+
+    for source in (
+        result.get(
+            "sources",
+            [],
+        )
+    ):
 
         sources.append(
             Source(
-                review_id=str(
-                    row["review_id"]
-                ),
-                similarity_score=float(
-                    row["similarity_score"]
-                ),
-                rating=float(
-                    row["rating"]
+
+                review_id=
+                    source[
+                        "review_id"
+                    ],
+
+                similarity_score=
+                    float(
+                        source[
+                            "similarity_score"
+                        ]
+                    ),
+
+                rating=
+                    float(
+                        source[
+                            "rating"
+                        ]
+                    ),
+            )
+        )
+
+
+    return ChatResponse(
+        answer=
+            result[
+                "answer"
+            ],
+
+        sources=
+            sources,
+    )
+
+
+# --------------------------------------------------
+# Direct recommendation API
+#
+# Useful for testing and external API access.
+# --------------------------------------------------
+
+@app.get(
+    "/recommendations",
+
+    response_model=list[
+        RecommendationResponse
+    ],
+)
+def recommendations():
+
+    priority_issues = (
+        get_priority_issues(
+            max_issues=2
+        )
+    )
+
+
+    output = []
+
+
+    for _, trend in (
+        priority_issues.iterrows()
+    ):
+
+        evidence = (
+            retrieve_complaint_evidence(
+
+                trend[
+                    "topic"
+                ],
+
+                retrieval_system[
+                    "index"
+                ],
+
+                retrieval_system[
+                    "metadata"
+                ],
+
+                retrieval_system[
+                    "embedding_model"
+                ],
+            )
+        )
+
+
+        recommendation = (
+            generate_recommendation(
+                trend,
+                evidence,
+            )
+        )
+
+
+        output.append(
+            RecommendationResponse(
+
+                topic=
+                    str(
+                        trend[
+                            "topic"
+                        ]
+                    ),
+
+                trend=
+                    str(
+                        trend[
+                            "trend"
+                        ]
+                    ),
+
+                complaint_count=
+                    int(
+                        trend[
+                            "complaint_count"
+                        ]
+                    ),
+
+                complaint_rate=
+                    float(
+                        trend[
+                            "complaint_rate"
+                        ]
+                    ),
+
+                growth_rate=
+                    float(
+                        trend[
+                            "growth_rate"
+                        ]
+                    ),
+
+                rate_change=
+                    float(
+                        trend[
+                            "rate_change"
+                        ]
+                    ),
+
+                recommendation=
+                    recommendation,
+
+                evidence_ids=(
+                    evidence[
+                        "review_id"
+                    ]
+                    .astype(str)
+                    .tolist()
                 ),
             )
         )
 
-    return ChatResponse(
-        answer=answer,
-        sources=sources,
-    )
 
+    return output
+
+
+# --------------------------------------------------
+# Browser application
+# --------------------------------------------------
 
 @app.get("/")
 def home():
 
     return FileResponse(
-        STATIC_DIR / "index.html"
+        STATIC_DIR
+        / "index.html"
     )
