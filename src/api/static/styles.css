@@ -3,6 +3,32 @@
 }
 
 
+:root {
+    --background: #f5f7fb;
+    --surface: #ffffff;
+
+    --text: #172033;
+    --muted: #667085;
+    --light-muted: #98a2b3;
+
+    --border: #e4e7ec;
+    --border-dark: #d0d5dd;
+
+    --dark: #101828;
+    --dark-hover: #344054;
+
+    --assistant: #f2f4f7;
+
+    --success: #12b76a;
+}
+
+
+html,
+body {
+    height: 100%;
+}
+
+
 body {
     margin: 0;
 
@@ -10,16 +36,29 @@ body {
         -apple-system,
         BlinkMacSystemFont,
         "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
         sans-serif;
 
-    background: #f5f7fb;
-    color: #172033;
+    background: var(--background);
+    color: var(--text);
 }
 
 
+button,
+textarea {
+    font: inherit;
+}
+
+
+/* --------------------------------------------------
+   Application shell
+-------------------------------------------------- */
+
 .app {
     width: 100%;
-    max-width: 1000px;
+    max-width: 1050px;
 
     height: 100vh;
 
@@ -28,23 +67,31 @@ body {
     display: flex;
     flex-direction: column;
 
-    background: white;
+    background: var(--surface);
 
-    border-left: 1px solid #e4e7ec;
-    border-right: 1px solid #e4e7ec;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
 }
 
 
-/* Header */
+/* --------------------------------------------------
+   Header
+-------------------------------------------------- */
 
 header {
-    padding: 20px 26px;
+    min-height: 82px;
+
+    padding: 18px 26px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    border-bottom: 1px solid #e4e7ec;
+    gap: 20px;
+
+    border-bottom: 1px solid var(--border);
+
+    background: rgba(255, 255, 255, 0.97);
 }
 
 
@@ -52,39 +99,47 @@ header {
     display: flex;
     align-items: center;
 
-    gap: 12px;
+    gap: 13px;
 }
 
 
-.logo {
-    width: 42px;
-    height: 42px;
-
+.logo,
+.assistant-avatar {
     display: flex;
     align-items: center;
     justify-content: center;
 
-    border-radius: 11px;
-
-    background: #101828;
+    background: var(--dark);
     color: white;
 
     font-weight: 700;
+}
+
+
+.logo {
+    width: 43px;
+    height: 43px;
+
+    flex-shrink: 0;
+
+    border-radius: 11px;
+
     font-size: 14px;
 }
 
 
-header h1 {
+.brand-text h1 {
     margin: 0;
 
     font-size: 20px;
+    line-height: 1.2;
 }
 
 
-header p {
+.brand-text p {
     margin: 4px 0 0;
 
-    color: #667085;
+    color: var(--muted);
 
     font-size: 13px;
 }
@@ -93,6 +148,8 @@ header p {
 .status {
     display: flex;
     align-items: center;
+
+    flex-shrink: 0;
 
     gap: 7px;
 
@@ -108,29 +165,36 @@ header p {
 
     border-radius: 50%;
 
-    background: #12b76a;
+    background: var(--success);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(18, 183, 106, 0.12);
 }
 
 
-/* Chat */
+/* --------------------------------------------------
+   Chat area
+-------------------------------------------------- */
 
 main {
     flex: 1;
 
     overflow-y: auto;
 
-    padding: 28px;
+    padding: 30px 28px 36px;
+
+    scroll-behavior: smooth;
 }
 
 
 .message {
     display: flex;
-
     align-items: flex-start;
 
-    gap: 10px;
+    gap: 11px;
 
-    margin-bottom: 20px;
+    margin-bottom: 22px;
 }
 
 
@@ -140,87 +204,155 @@ main {
 
 
 .assistant-avatar {
-    min-width: 32px;
-    width: 32px;
-    height: 32px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 33px;
+    min-width: 33px;
+    height: 33px;
 
     border-radius: 9px;
 
-    background: #101828;
-    color: white;
-
     font-size: 11px;
-    font-weight: 700;
 }
 
 
 .bubble {
-    max-width: 76%;
+    max-width: min(78%, 760px);
 
-    padding: 14px 17px;
+    padding: 15px 18px;
 
     border-radius: 15px;
 
-    line-height: 1.55;
+    line-height: 1.58;
 
-    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 
 .assistant .bubble {
-    background: #f2f4f7;
+    background: var(--assistant);
+
+    border-top-left-radius: 5px;
 }
 
 
 .user .bubble {
     margin-left: auto;
 
-    background: #101828;
+    background: var(--dark);
     color: white;
+
+    border-top-right-radius: 5px;
+}
+
+
+.assistant-name {
+    margin-bottom: 7px;
+
+    font-size: 13px;
+    font-weight: 700;
 }
 
 
 .bubble p {
+    margin: 0 0 10px;
+}
+
+
+.bubble p:last-child {
     margin-bottom: 0;
 }
 
 
-/* Sources */
+.bubble strong {
+    font-weight: 700;
+}
+
+
+.bubble ul,
+.bubble ol {
+    margin: 8px 0 12px;
+
+    padding-left: 22px;
+}
+
+
+.bubble li {
+    margin: 5px 0;
+}
+
+
+.bubble h3 {
+    margin: 18px 0 7px;
+
+    font-size: 14px;
+    line-height: 1.35;
+
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+
+.bubble h3:first-child {
+    margin-top: 0;
+}
+
+
+.bubble code {
+    padding: 2px 5px;
+
+    border-radius: 5px;
+
+    background: rgba(16, 24, 40, 0.07);
+
+    font-family:
+        "SFMono-Regular",
+        Consolas,
+        monospace;
+
+    font-size: 0.92em;
+}
+
+
+/* --------------------------------------------------
+   Supporting sources
+-------------------------------------------------- */
 
 .sources {
-    margin-top: 14px;
+    margin-top: 16px;
 
-    padding-top: 11px;
+    padding-top: 12px;
 
-    border-top: 1px solid #d0d5dd;
+    border-top: 1px solid var(--border-dark);
 }
 
 
 .sources-title {
-    margin-bottom: 7px;
+    margin-bottom: 8px;
 
-    color: #667085;
+    color: var(--muted);
 
-    font-size: 11px;
-    font-weight: 600;
+    font-size: 10px;
+    font-weight: 700;
 
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.07em;
+}
+
+
+.source-list {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 6px;
 }
 
 
 .source {
-    display: inline-block;
-
-    margin: 3px 4px 3px 0;
+    display: inline-flex;
+    align-items: center;
 
     padding: 5px 8px;
 
-    border: 1px solid #d0d5dd;
+    border: 1px solid var(--border-dark);
     border-radius: 7px;
 
     background: white;
@@ -231,19 +363,20 @@ main {
 }
 
 
-/* Suggestions */
+/* --------------------------------------------------
+   Suggestions
+-------------------------------------------------- */
 
 .suggestion-section {
-    margin-left: 42px;
-
-    margin-top: 5px;
+    margin-top: 7px;
+    margin-left: 44px;
 }
 
 
 .suggestion-label {
-    margin-bottom: 8px;
+    margin: 0 0 9px;
 
-    color: #98a2b3;
+    color: var(--light-muted);
 
     font-size: 12px;
 }
@@ -258,9 +391,11 @@ main {
 
 
 .suggestions button {
-    padding: 8px 11px;
+    max-width: 260px;
 
-    border: 1px solid #d0d5dd;
+    padding: 9px 12px;
+
+    border: 1px solid var(--border-dark);
     border-radius: 9px;
 
     background: white;
@@ -268,8 +403,14 @@ main {
     color: #344054;
 
     font-size: 12px;
+    line-height: 1.35;
 
     cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        transform 0.15s ease;
 }
 
 
@@ -277,15 +418,19 @@ main {
     background: #f9fafb;
 
     border-color: #98a2b3;
+
+    transform: translateY(-1px);
 }
 
 
-/* Footer */
+/* --------------------------------------------------
+   Footer / input
+-------------------------------------------------- */
 
 footer {
-    padding: 16px 22px;
+    padding: 15px 22px 12px;
 
-    border-top: 1px solid #e4e7ec;
+    border-top: 1px solid var(--border);
 
     background: white;
 }
@@ -293,6 +438,7 @@ footer {
 
 form {
     display: flex;
+    align-items: flex-end;
 
     gap: 9px;
 }
@@ -301,17 +447,28 @@ form {
 textarea {
     flex: 1;
 
+    min-height: 45px;
+    max-height: 140px;
+
     resize: none;
 
     padding: 12px 14px;
 
-    border: 1px solid #d0d5dd;
+    border: 1px solid var(--border-dark);
     border-radius: 10px;
 
     outline: none;
 
-    font-family: inherit;
+    color: var(--text);
+    background: white;
+
     font-size: 14px;
+    line-height: 1.4;
+}
+
+
+textarea::placeholder {
+    color: var(--light-muted);
 }
 
 
@@ -319,33 +476,39 @@ textarea:focus {
     border-color: #667085;
 
     box-shadow:
-        0 0 0 2px
+        0 0 0 3px
         rgba(102, 112, 133, 0.08);
 }
 
 
 #send-button {
-    padding: 0 21px;
+    min-height: 45px;
+
+    padding: 0 22px;
 
     border: none;
     border-radius: 10px;
 
-    background: #101828;
+    background: var(--dark);
     color: white;
 
     font-weight: 600;
 
     cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        opacity 0.15s ease;
 }
 
 
 #send-button:hover {
-    background: #344054;
+    background: var(--dark-hover);
 }
 
 
 #send-button:disabled {
-    opacity: 0.5;
+    opacity: 0.48;
 
     cursor: default;
 }
@@ -356,47 +519,113 @@ textarea:focus {
 
     text-align: center;
 
-    color: #98a2b3;
+    color: var(--light-muted);
 
     font-size: 10px;
 }
 
 
-.loading {
-    color: #667085;
+/* --------------------------------------------------
+   Loading animation
+-------------------------------------------------- */
 
-    font-style: italic;
+.loading {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 4px;
+
+    color: var(--muted);
 }
 
 
-/* Mobile */
+.loading-dot {
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: #98a2b3;
+
+    animation:
+        loadingPulse
+        1.2s
+        infinite
+        ease-in-out;
+}
+
+
+.loading-dot:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+
+.loading-dot:nth-child(3) {
+    animation-delay: 0.30s;
+}
+
+
+@keyframes loadingPulse {
+
+    0%,
+    80%,
+    100% {
+        opacity: 0.35;
+        transform: scale(0.85);
+    }
+
+    40% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* --------------------------------------------------
+   Mobile
+-------------------------------------------------- */
 
 @media (
     max-width: 650px
 ) {
 
-    header {
-        padding: 16px;
+    .app {
+        border: none;
     }
 
 
-    header h1 {
+    header {
+        min-height: 70px;
+
+        padding: 14px 15px;
+    }
+
+
+    .brand-text h1 {
         font-size: 16px;
     }
 
 
-    header p {
+    .brand-text p {
         display: none;
     }
 
 
+    .status {
+        font-size: 11px;
+    }
+
+
     main {
-        padding: 18px 14px;
+        padding:
+            20px
+            13px
+            28px;
     }
 
 
     .bubble {
-        max-width: 86%;
+        max-width: 88%;
     }
 
 
@@ -405,7 +634,24 @@ textarea:focus {
     }
 
 
+    .suggestions {
+        flex-direction: column;
+    }
+
+
+    .suggestions button {
+        max-width: 100%;
+
+        text-align: left;
+    }
+
+
     footer {
-        padding: 12px;
+        padding: 11px;
+    }
+
+
+    #send-button {
+        padding: 0 16px;
     }
 }
