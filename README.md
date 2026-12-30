@@ -139,3 +139,26 @@ discovery and execution.
 MCP serves as the platform's external interoperability layer, while LangGraph
 orchestrates workflows internally within the browser-based Customer
 Intelligence Assistant.
+
+## Docker
+
+The Customer Intelligence Assistant is containerized using Docker with a
+separate production dependency set.
+
+Large runtime artifacts are kept outside the container image:
+
+- FAISS vector index
+- Review metadata
+- Trend analytics data
+
+For local execution, these artifacts are mounted into the container as a
+read-only volume while environment variables are injected separately.
+
+```bash
+docker build -t customer-intelligence-platform .
+
+docker run --rm \
+  --env-file .env \
+  -p 8000:8000 \
+  -v "$(pwd)/data/processed:/app/data/processed:ro" \
+  customer-intelligence-platform
