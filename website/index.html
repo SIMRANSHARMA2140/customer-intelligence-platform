@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="AI Customer Intelligence Platform analyzing 885K+ Amazon Electronics reviews using semantic search, RAG, trend detection, and evidence-backed recommendations."
+    >
+
+    <title>
+        AI Customer Intelligence Platform
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="styles.css"
+    >
+</head>
+
+<body>
+
+<!-- ==================================================
+     Navigation
+================================================== -->
+
+<nav class="navbar">
+
+    <a
+        class="brand"
+        href="#home"
+    >
+        <span class="brand-mark">
+            CI
+        </span>
+
+        <span>
+            Customer Intelligence
+        </span>
+    </a>
+
+
+    <div class="nav-links">
+
+        <a href="#overview">
+            Overview
+        </a>
+
+        <a href="#capabilities">
+            Capabilities
+        </a>
+
+        <a href="#demo">
+            Demo
+        </a>
+
+        <a href="#architecture">
+            Architecture
+        </a>
+
+        <a href="#evaluation">
+            Evaluation
+        </a>
+
+        <a href="#engineering">
+            Engineering
+        </a>
+
+        <a
+            class="nav-github"
+            href="https://github.com/SIMRANSHARMA2140/customer-intelligence-platform"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            GitHub ↗
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- ==================================================
+     Hero
+================================================== -->
+
+<header
+    class="hero"
+    id="home"
+>
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            AI CUSTOMER INTELLIGENCE PLATFORM
+        </div>
+
+        <h1>
+            Turn customer feedback into
+            <span>
+                actionable intelligence.
+            </span>
+        </h1>
+
+        <p class="hero-description">
+    An end-to-end AI platform that transforms
+    885K+ Amazon Electronics reviews into searchable
+    evidence, emerging issue trends, grounded answers,
+    and evidence-backed product recommendations.
+</p>
+
+
+        <div class="hero-buttons">
+
+            <a
+                class="button primary"
+                href="#demo"
+                >
+                See It in Action
+            </a>
+
+            <a
+                class="button secondary"
+                href="https://github.com/SIMRANSHARMA2140/customer-intelligence-platform"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Explore GitHub ↗
+            </a>
+
+        </div>
+
+
+        <div class="stack">
+
+            <span>Python</span>
+            <span>RoBERTa</span>
+            <span>MiniLM</span>
+            <span>FAISS</span>
+            <span>RAG</span>
+            <span>LangGraph</span>
+            <span>FastAPI</span>
+            <span>MCP</span>
+            <span>Docker</span>
+            <span>GitHub Actions</span>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-panel">
+
+        <div class="signal-card">
+
+            <div class="signal-header">
+
+                <div>
+                    <span class="label">
+                        CUSTOMER SIGNAL
+                    </span>
+
+                    <h3>
+                        Performance
+                    </h3>
+                </div>
+
+                <span class="badge">
+                    Emerging
+                </span>
+
+            </div>
+
+
+            <div class="signal-value">
+                +108.7%
+            </div>
+
+            <p>
+                Month-over-month complaint growth
+            </p>
+
+
+            <div class="chart">
+
+                <span style="height: 21%"></span>
+                <span style="height: 29%"></span>
+                <span style="height: 27%"></span>
+                <span style="height: 39%"></span>
+                <span style="height: 53%"></span>
+                <span style="height: 74%"></span>
+                <span style="height: 100%"></span>
+
+            </div>
+
+
+            <div class="signal-stats">
+
+                <div>
+                    <strong>48</strong>
+                    <span>Complaints</span>
+                </div>
+
+                <div>
+                    <strong>19.9%</strong>
+                    <span>Complaint rate</span>
+                </div>
+
+                <div>
+                    <strong>+8.7 pp</strong>
+                    <span>Rate change</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ==================================================
+     Metrics
+================================================== -->
+
+<section class="metrics">
+
+    <div>
+        <strong>1M</strong>
+        <span>Reviews ingested</span>
+    </div>
+
+    <div>
+        <strong>885,236</strong>
+        <span>Reviews indexed</span>
+    </div>
+
+    <div>
+        <strong>0.950</strong>
+        <span>Precision@5</span>
+    </div>
+
+    <div>
+        <strong>1.000</strong>
+        <span>MRR</span>
+    </div>
+
+    <div>
+        <strong>0.927</strong>
+        <span>RAG faithfulness</span>
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     Overview
+================================================== -->
+
+<section
+    class="section overview"
+    id="overview"
+>
+
+    <div class="section-heading">
+
+        <span class="section-label">
+            THE PROBLEM
+        </span>
+
+        <h2>
+            Thousands of reviews.
+            Too much signal to read manually.
+        </h2>
+
+    </div>
+
+
+    <div class="overview-grid">
+
+        <div class="overview-copy">
+
+            <p>
+                Customer reviews contain valuable
+                information about product failures,
+                usability problems, emerging complaints,
+                and customer expectations.
+            </p>
+
+            <p>
+                At large scale, manually reading and
+                synthesizing this feedback becomes
+                impractical.
+            </p>
+
+            <p>
+                The Customer Intelligence Platform
+                converts this unstructured feedback
+                into searchable evidence, measurable
+                complaint trends, grounded answers,
+                and recommended actions.
+            </p>
+
+        </div>
+
+
+        <div class="pipeline-card">
+
+            <div>
+                <span>01</span>
+                Raw Reviews
+            </div>
+
+            <div class="pipeline-arrow">
+                ↓
+            </div>
+
+            <div>
+                <span>02</span>
+                NLP + Embeddings
+            </div>
+
+            <div class="pipeline-arrow">
+                ↓
+            </div>
+
+            <div>
+                <span>03</span>
+                Retrieval + Analytics
+            </div>
+
+            <div class="pipeline-arrow">
+                ↓
+            </div>
+
+            <div class="pipeline-result">
+                <span>04</span>
+                Customer Intelligence
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     Capabilities
+================================================== -->
+
+<section
+    class="section surface-section"
+    id="capabilities"
+>
+
+    <div class="section-heading">
+
+        <span class="section-label">
+            CAPABILITIES
+        </span>
+
+        <h2>
+            Four intelligence layers.
+        </h2>
+
+        <p>
+            Different customer questions require
+            different analytical workflows.
+        </p>
+
+    </div>
+
+
+    <div class="capability-grid">
+
+        <article class="capability-card">
+
+            <span class="card-number">
+                01
+            </span>
+
+            <h3>
+                Semantic Search
+            </h3>
+
+            <p>
+                MiniLM embeddings and FAISS retrieve
+                reviews based on semantic meaning
+                rather than exact keyword matching.
+            </p>
+
+            <footer>
+                885,236 × 384-dimensional vectors
+            </footer>
+
+        </article>
+
+
+        <article class="capability-card">
+
+            <span class="card-number">
+                02
+            </span>
+
+            <h3>
+                RAG Q&A
+            </h3>
+
+            <p>
+                Relevant customer reviews are retrieved
+                and supplied to the language model to
+                generate evidence-grounded answers.
+            </p>
+
+            <footer>
+                Review-level citations
+            </footer>
+
+        </article>
+
+
+        <article class="capability-card">
+
+            <span class="card-number">
+                03
+            </span>
+
+            <h3>
+                Trend Intelligence
+            </h3>
+
+            <p>
+                Monthly complaint rates and growth
+                signals identify emerging, stable,
+                and declining customer issues.
+            </p>
+
+            <footer>
+                12 customer issue categories
+            </footer>
+
+        </article>
+
+
+        <article class="capability-card">
+
+            <span class="card-number">
+                04
+            </span>
+
+            <h3>
+                Recommendations
+            </h3>
+
+            <p>
+                Trend statistics and retrieved negative
+                evidence are combined to generate
+                actionable investigation and product
+                recommendations.
+            </p>
+
+            <footer>
+                Evidence before recommendation
+            </footer>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     Demo
+================================================== -->
+
+<section
+    class="real-demo-section"
+    id="demo"
+>
+
+    <div class="demo-heading">
+
+        <span class="section-label light">
+            SEE IT IN ACTION
+        </span>
+
+        <h2>
+            From customer question
+            to product action.
+        </h2>
+
+        <p>
+            The assistant dynamically routes each
+            question through retrieval, trend analysis,
+            or recommendation workflows while
+            preserving the customer issue being
+            discussed across follow-up questions.
+        </p>
+
+    </div>
+
+
+    <!-- ==================================================
+         Demo 1 — RAG
+    ================================================== -->
+
+    <article class="demo-feature">
+
+        <div class="demo-feature-copy">
+
+            <span class="demo-step">
+                01 — GROUNDED RAG
+            </span>
+
+            <h3>
+                Ask what customers
+                are experiencing.
+            </h3>
+
+            <p>
+                The question is embedded using MiniLM
+                and searched against 885,236 customer
+                reviews using FAISS.
+            </p>
+
+            <p>
+                The most relevant reviews are supplied
+                to the language model, which generates
+                a grounded answer and cites the
+                supporting Review IDs.
+            </p>
+
+
+            <div class="workflow-line">
+
+                <span>
+                    Question
+                </span>
+
+                <b>→</b>
+
+                <span>
+                    MiniLM
+                </span>
+
+                <b>→</b>
+
+                <span>
+                    FAISS
+                </span>
+
+                <b>→</b>
+
+                <span>
+                    RAG
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="screenshot-frame">
+
+            <div class="screenshot-toolbar">
+
+                <div>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <p>
+                    Customer Intelligence Assistant
+                </p>
+
+            </div>
+
+
+            <img
+                src="assets/rag-demo.png"
+                alt="Customer Intelligence Assistant answering a battery complaint question using retrieved customer-review evidence"
+                loading="lazy"
+            >
+
+        </div>
+
+    </article>
+
+
+    <!-- ==================================================
+         Connection
+    ================================================== -->
+
+    <div class="demo-connection">
+
+        <span></span>
+
+        <p>
+            Same conversation · topic context preserved
+        </p>
+
+        <span></span>
+
+    </div>
+
+
+    <!-- ==================================================
+         Demo 2 — Recommendation
+    ================================================== -->
+
+    <article class="demo-feature reverse">
+
+        <div class="demo-feature-copy">
+
+            <span class="demo-step">
+                02 — CONTEXT + RECOMMENDATION
+            </span>
+
+            <h3>
+                Follow up without
+                repeating the issue.
+            </h3>
+
+            <p>
+                When the user asks
+                <strong>
+                    “What should we do about those?”
+                </strong>,
+                LangGraph reuses the previously
+                discussed Battery & Charging topic.
+            </p>
+
+            <p>
+                The recommendation workflow combines
+                measured complaint trends with
+                semantically retrieved negative
+                customer evidence to suggest
+                investigation and product actions.
+            </p>
+
+
+            <div class="workflow-line">
+
+                <span>
+                    Context
+                </span>
+
+                <b>→</b>
+
+                <span>
+                    Trends
+                </span>
+
+                <b>→</b>
+
+                <span>
+                    Evidence
+                </span>
+
+                <b>→</b>
+
+                <span>
+                    Actions
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="screenshot-frame">
+
+            <div class="screenshot-toolbar">
+
+                <div>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <p>
+                    Recommendation Workflow
+                </p>
+
+            </div>
+
+
+            <img
+                src="assets/recommendation-demo.png"
+                alt="Customer Intelligence Assistant generating evidence-backed recommendations for battery and charging complaints"
+                loading="lazy"
+            >
+
+        </div>
+
+    </article>
+
+
+    <!-- ==================================================
+         Workflow summary
+    ================================================== -->
+
+    <div class="demo-summary">
+
+        <div>
+
+            <span>
+                01
+            </span>
+
+            <strong>
+                Retrieve
+            </strong>
+
+            <p>
+                Find semantically relevant customer
+                evidence.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <span>
+                02
+            </span>
+
+            <strong>
+                Understand
+            </strong>
+
+            <p>
+                Generate grounded customer-intelligence
+                answers.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <span>
+                03
+            </span>
+
+            <strong>
+                Measure
+            </strong>
+
+            <p>
+                Determine whether complaint patterns
+                are changing.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <span>
+                04
+            </span>
+
+            <strong>
+                Recommend
+            </strong>
+
+            <p>
+                Translate evidence into actionable
+                investigation steps.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <p class="demo-validation-note">
+        Screenshots captured from the locally validated,
+        Dockerized Customer Intelligence Assistant.
+    </p>
+
+</section>
+
+<!-- ==================================================
+     Architecture
+================================================== -->
+
+<section
+    class="section"
+    id="architecture"
+>
+
+    <div class="section-heading">
+
+        <span class="section-label">
+            ARCHITECTURE
+        </span>
+
+        <h2>
+            Built as a system,
+            not just a prompt.
+        </h2>
+
+    </div>
+
+
+    <div class="architecture">
+
+        <div class="architecture-main">
+
+            <div class="arch-node">
+                <small>INPUT</small>
+                Browser Assistant
+            </div>
+
+            <span>→</span>
+
+            <div class="arch-node">
+                <small>API</small>
+                FastAPI
+            </div>
+
+            <span>→</span>
+
+            <div class="arch-node active">
+                <small>ORCHESTRATION</small>
+                LangGraph
+            </div>
+
+            <span>→</span>
+
+
+            <div class="arch-workflows">
+
+                <div>
+                    RAG
+                </div>
+
+                <div>
+                    Trends
+                </div>
+
+                <div>
+                    Recommendations
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="architecture-secondary">
+
+            <div>
+                <span>
+                    RETRIEVAL
+                </span>
+
+                <strong>
+                    MiniLM → FAISS
+                </strong>
+
+                <p>
+                    Semantic search across 885K
+                    customer reviews.
+                </p>
+            </div>
+
+
+            <div>
+                <span>
+                    GENERATION
+                </span>
+
+                <strong>
+                    Evidence → GPT
+                </strong>
+
+                <p>
+                    Grounded generation using retrieved
+                    customer evidence.
+                </p>
+            </div>
+
+
+            <div>
+                <span>
+                    INTEROPERABILITY
+                </span>
+
+                <strong>
+                    MCP
+                </strong>
+
+                <p>
+                    Search, trends, and recommendations
+                    exposed as external AI tools.
+                </p>
+            </div>
+
+
+            <div>
+                <span>
+                    DELIVERY
+                </span>
+
+                <strong>
+                    Docker + CI
+                </strong>
+
+                <p>
+                    Reproducible runtime with automated
+                    GitHub Actions validation.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     Evaluation
+================================================== -->
+
+<section
+    class="evaluation-section"
+    id="evaluation"
+>
+
+    <div class="section-heading dark-heading">
+
+        <span class="section-label light">
+            EVALUATION
+        </span>
+
+        <h2>
+            Measured, not assumed.
+        </h2>
+
+        <p>
+            Retrieval and generated-answer quality were
+            explicitly evaluated instead of relying on
+            qualitative demonstrations alone.
+        </p>
+
+    </div>
+
+
+    <div class="evaluation-grid">
+
+        <div class="evaluation-card">
+
+            <span>
+                RETRIEVAL
+            </span>
+
+            <strong>
+                0.950
+            </strong>
+
+            <h3>
+                Precision@5
+            </h3>
+
+            <p>
+                20 queries and 200 manually labeled
+                query-document judgments.
+            </p>
+
+        </div>
+
+
+        <div class="evaluation-card">
+
+            <span>
+                RETRIEVAL
+            </span>
+
+            <strong>
+                1.000
+            </strong>
+
+            <h3>
+                MRR
+            </h3>
+
+            <p>
+                Every benchmark query returned a
+                relevant result at rank one.
+            </p>
+
+        </div>
+
+
+        <div class="evaluation-card">
+
+            <span>
+                RAG
+            </span>
+
+            <strong>
+                0.927
+            </strong>
+
+            <h3>
+                Faithfulness
+            </h3>
+
+            <p>
+                Generated claims remained strongly
+                grounded in retrieved evidence.
+            </p>
+
+        </div>
+
+
+        <div class="evaluation-card">
+
+            <span>
+                RAG
+            </span>
+
+            <strong>
+                0.950
+            </strong>
+
+            <h3>
+                Citation Correctness
+            </h3>
+
+            <p>
+                Review citations aligned strongly with
+                the claims they supported.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="latency-row">
+
+        <div>
+            <strong>14.76 ms</strong>
+            <span>Mean FAISS search latency</span>
+        </div>
+
+        <div>
+            <strong>13.77 ms</strong>
+            <span>P50 retrieval latency</span>
+        </div>
+
+        <div>
+            <strong>17.10 ms</strong>
+            <span>P95 retrieval latency</span>
+        </div>
+
+        <div>
+            <strong>1.52 sec</strong>
+            <span>Average RAG generation latency</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     Engineering
+================================================== -->
+
+<section
+    class="section"
+    id="engineering"
+>
+
+    <div class="section-heading">
+
+        <span class="section-label">
+            ENGINEERING
+        </span>
+
+        <h2>
+            Beyond model experimentation.
+        </h2>
+
+    </div>
+
+
+    <div class="engineering-grid">
+
+        <div>
+            <strong>FastAPI</strong>
+            <span>Application + API layer</span>
+        </div>
+
+        <div>
+            <strong>LangGraph</strong>
+            <span>Intent-driven orchestration</span>
+        </div>
+
+        <div>
+            <strong>MCP</strong>
+            <span>External AI interoperability</span>
+        </div>
+
+        <div>
+            <strong>Docker</strong>
+            <span>Reproducible production runtime</span>
+        </div>
+
+        <div>
+            <strong>GitHub Actions</strong>
+            <span>Automated CI validation</span>
+        </div>
+
+    </div>
+
+
+    <div class="engineering-note">
+
+        <span>
+            Production design decision
+        </span>
+
+        <p>
+            The 1.3 GB FAISS index and review metadata
+            remain outside the Docker image and are
+            mounted as runtime data artifacts, keeping
+            application code and large data artifacts
+            independently manageable.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ==================================================
+     CTA
+================================================== -->
+
+<section class="cta">
+
+    <span class="section-label light">
+        SOURCE CODE
+    </span>
+
+    <h2>
+        Explore the complete implementation.
+    </h2>
+
+    <p>
+        Data processing, retrieval evaluation, RAG,
+        LangGraph orchestration, MCP tools, Docker,
+        and CI are documented in the repository.
+    </p>
+
+    <a
+        href="https://github.com/SIMRANSHARMA2140/customer-intelligence-platform"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        View GitHub Repository ↗
+    </a>
+
+</section>
+
+
+<!-- ==================================================
+     Footer
+================================================== -->
+
+<footer class="footer">
+
+    <div>
+        <strong>
+            AI Customer Intelligence Platform
+        </strong>
+
+        <span>
+            Built by Simran Sharma
+        </span>
+    </div>
+
+
+    <div>
+        MiniLM · FAISS · RAG · LangGraph · FastAPI · MCP
+    </div>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
