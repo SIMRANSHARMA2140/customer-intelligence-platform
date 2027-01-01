@@ -56,9 +56,12 @@
             Capabilities
         </a>
 
-        <a href="#demo">
-            Demo
-        </a>
+        <a href="#platform">
+    Try Platform
+</a>
+<a href="#demo">
+    Demo
+</a>
 
         <a href="#architecture">
             Architecture
@@ -119,11 +122,12 @@
         <div class="hero-buttons">
 
             <a
-                class="button primary"
-                href="#demo"
-                >
-                See It in Action
-            </a>
+    class="button primary"
+    href="platform.html"
+>
+    Try the Platform
+</a>
+
 
             <a
                 class="button secondary"
@@ -477,7 +481,147 @@
 
 </section>
 
+<section
+    class="platform-section"
+    id="platform"
+>
 
+    <div class="platform-intro">
+
+        <span class="section-label light">
+            INTERACTIVE PLATFORM
+        </span>
+
+        <h2>
+            Ask 885K customer reviews.
+        </h2>
+
+        <p>
+            Ask about customer complaints, emerging
+            trends, or what the product team should
+            investigate next.
+        </p>
+
+        <div class="platform-examples">
+
+            <button
+                type="button"
+                class="example-prompt"
+                data-prompt="What battery problems are customers reporting?"
+            >
+                Battery complaints
+            </button>
+
+            <button
+                type="button"
+                class="example-prompt"
+                data-prompt="What customer issues are getting worse?"
+            >
+                Emerging issues
+            </button>
+
+            <button
+                type="button"
+                class="example-prompt"
+                data-prompt="What should the product team prioritize?"
+            >
+                Recommended actions
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="live-chat">
+
+        <div class="live-chat-header">
+
+            <div>
+                <strong>
+                    Customer Intelligence Assistant
+                </strong>
+
+                <span>
+                    RAG · Trends · Recommendations
+                </span>
+            </div>
+
+
+            <div
+                class="backend-status"
+                id="backend-status"
+            >
+                <span></span>
+
+                Checking...
+            </div>
+
+        </div>
+
+
+        <div
+            class="live-chat-messages"
+            id="live-chat-messages"
+        >
+
+            <div class="live-message assistant">
+
+                <div class="live-avatar">
+                    AI
+                </div>
+
+                <div class="live-bubble">
+
+                    <strong>
+                        Customer Intelligence Assistant
+                    </strong>
+
+                    <p>
+                        Ask me what customers are
+                        experiencing, whether complaints
+                        are changing, or what actions
+                        should be considered.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <form
+            class="live-chat-form"
+            id="live-chat-form"
+        >
+
+            <textarea
+                id="live-chat-input"
+                rows="1"
+                maxlength="1000"
+                placeholder="Ask about customer feedback..."
+                required
+            ></textarea>
+
+            <button
+                id="live-chat-send"
+                type="submit"
+            >
+                Send
+            </button>
+
+        </form>
+
+
+        <div class="platform-disclaimer">
+            Responses are generated from customer-review
+            evidence and complaint trend analytics.
+        </div>
+
+    </div>
+
+</section>
 <!-- ==================================================
      Demo
 ================================================== -->

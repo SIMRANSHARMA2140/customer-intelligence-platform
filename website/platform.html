@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Interactive AI Customer Intelligence Assistant for analyzing customer feedback, complaint trends, and recommended actions."
+    >
+
+    <title>
+        Customer Intelligence Assistant
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="platform.css"
+    >
+</head>
+
+<body>
+
+<div class="platform">
+
+    <!-- Header -->
+
+    <header class="platform-header">
+
+        <a
+            class="brand"
+            href="index.html"
+        >
+            <span class="brand-mark">
+                CI
+            </span>
+
+            <div>
+                <strong>
+                    Customer Intelligence
+                </strong>
+
+                <span>
+                    AI Platform
+                </span>
+            </div>
+        </a>
+
+
+        <div class="header-actions">
+
+            <div
+                class="system-status"
+                id="system-status"
+            >
+                <span class="status-dot"></span>
+
+                <span id="status-text">
+                    Connecting
+                </span>
+            </div>
+
+
+            <a
+                class="home-link"
+                href="index.html"
+            >
+                ← Back to Overview
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- Main -->
+
+    <main class="platform-main">
+
+        <section class="assistant-intro">
+
+            <span class="eyebrow">
+                CUSTOMER INTELLIGENCE ASSISTANT
+            </span>
+
+            <h1>
+                Ask your customer data.
+            </h1>
+
+            <p>
+                Explore customer feedback across
+                885,236 Amazon Electronics reviews
+                using semantic retrieval, trend
+                intelligence, and evidence-backed
+                recommendations.
+            </p>
+
+
+            <div class="capability-row">
+
+                <span>
+                    RAG
+                </span>
+
+                <span>
+                    Trend Analysis
+                </span>
+
+                <span>
+                    Recommendations
+                </span>
+
+                <span>
+                    Review Citations
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- Chat application -->
+
+        <section class="chat-card">
+
+            <div class="chat-card-header">
+
+                <div>
+
+                    <strong>
+                        Customer Intelligence Assistant
+                    </strong>
+
+                    <span>
+                        Evidence-grounded analysis
+                    </span>
+
+                </div>
+
+
+                <div class="corpus-label">
+
+                    <strong>
+                        885K+
+                    </strong>
+
+                    <span>
+                        reviews
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="messages"
+                id="messages"
+                aria-live="polite"
+            >
+
+                <div class="message assistant">
+
+                    <div class="avatar">
+                        AI
+                    </div>
+
+                    <div class="message-content">
+
+                        <div class="message-label">
+                            Customer Intelligence Assistant
+                        </div>
+
+                        <div class="bubble">
+
+                            <p>
+                                Ask me about customer
+                                complaints, emerging
+                                issues, trend changes,
+                                or recommended actions.
+                            </p>
+
+                            <p>
+                                I use retrieved customer
+                                evidence and complaint
+                                analytics to ground my
+                                responses.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Suggested prompts -->
+
+                <div
+                    class="starter-prompts"
+                    id="starter-prompts"
+                >
+
+                    <span>
+                        Suggested questions
+                    </span>
+
+
+                    <div class="prompt-grid">
+
+                        <button
+                            type="button"
+                            class="prompt-button"
+                            data-prompt="What battery problems are customers reporting?"
+                        >
+                            <strong>
+                                Battery complaints
+                            </strong>
+
+                            <small>
+                                What problems are customers
+                                experiencing?
+                            </small>
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="prompt-button"
+                            data-prompt="What customer issues are getting worse?"
+                        >
+                            <strong>
+                                Emerging issues
+                            </strong>
+
+                            <small>
+                                Which complaints are
+                                increasing?
+                            </small>
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="prompt-button"
+                            data-prompt="What performance problems are customers reporting?"
+                        >
+                            <strong>
+                                Performance
+                            </strong>
+
+                            <small>
+                                Explore freezing, lag,
+                                and slowness.
+                            </small>
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="prompt-button"
+                            data-prompt="What should the product team prioritize?"
+                        >
+                            <strong>
+                                Recommended actions
+                            </strong>
+
+                            <small>
+                                Turn evidence into
+                                next steps.
+                            </small>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Composer -->
+
+            <form
+                class="composer"
+                id="chat-form"
+            >
+
+                <textarea
+                    id="chat-input"
+                    rows="1"
+                    maxlength="1000"
+                    placeholder="Ask about customer feedback, trends, or recommendations..."
+                    aria-label="Ask the Customer Intelligence Assistant"
+                    required
+                ></textarea>
+
+
+                <button
+                    id="send-button"
+                    type="submit"
+                >
+                    Send
+                </button>
+
+            </form>
+
+
+            <div class="chat-footer">
+
+                <span>
+                    MiniLM + FAISS
+                </span>
+
+                <span>
+                    LangGraph orchestration
+                </span>
+
+                <span>
+                    Evidence-grounded responses
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- Example conversation flow -->
+
+        <section class="how-to-use">
+
+            <div>
+                <span>
+                    01
+                </span>
+
+                <strong>
+                    Ask
+                </strong>
+
+                <p>
+                    What Bluetooth problems are
+                    customers reporting?
+                </p>
+            </div>
+
+
+            <div class="flow-arrow">
+                →
+            </div>
+
+
+            <div>
+                <span>
+                    02
+                </span>
+
+                <strong>
+                    Follow up
+                </strong>
+
+                <p>
+                    Are those complaints increasing?
+                </p>
+            </div>
+
+
+            <div class="flow-arrow">
+                →
+            </div>
+
+
+            <div>
+                <span>
+                    03
+                </span>
+
+                <strong>
+                    Act
+                </strong>
+
+                <p>
+                    What should we do about them?
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="platform-footer">
+
+        <span>
+            AI Customer Intelligence Platform
+        </span>
+
+        <a
+            href="https://github.com/SIMRANSHARMA2140/customer-intelligence-platform"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            GitHub ↗
+        </a>
+
+    </footer>
+
+</div>
+
+
+<script src="platform.js"></script>
+
+</body>
+
+</html>
